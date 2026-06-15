@@ -7,8 +7,11 @@ venv/
 __pycache__/
 *.pyc
 
-# Generated files
+# Generated output files (keep the schema reference + sample data)
 *.json
+!master_schema.json
 
-# PDFs
+# PDFs (sample inputs are tracked explicitly)
 *.pdf
+!sample-pdf/*.pdf
+

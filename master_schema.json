@@ -1,0 +1,183 @@
+{
+  "report_metadata": {
+    "report_for": null,
+    "report_title": null,
+    "reference_no": null,
+    "valuer": {
+      "name": null,
+      "qualification": null,
+      "registration_id": null,
+      "address": null,
+      "email": null,
+      "phone": null,
+      "mobile": null,
+      "head_office": null,
+      "branch_offices": null
+    }
+  },
+  "application_details": {
+    "file_lan_system_no": null,
+    "date_of_initiate": null,
+    "date_of_visit": null,
+    "date_of_report": null,
+    "name_of_applicant": null,
+    "contact_person_name_and_no": null,
+    "loan_type": null,
+    "person_met_at_site_and_relationship": null,
+    "name_of_property_owner_as_per_legal_document": null,
+    "documents_provided": null
+  },
+  "location_details": {
+    "postal_address": null,
+    "locality_name": null,
+    "district": null,
+    "landmark_nearby": null,
+    "distance_from_branch": null,
+    "lat_long": null,
+    "legal_address": null,
+    "address_of_property_as_per_doc": null
+  },
+  "property_overview": {
+    "address_matching": null,
+    "jurisdiction": null,
+    "property_holding_type": null,
+    "marketability": null,
+    "type_of_property": null,
+    "occupancy_status": null
+  },
+  "schedule_of_property": {
+    "as_per_legal_documents": {
+      "north": null,
+      "east": null,
+      "west": null,
+      "south": null
+    },
+    "as_per_site_visit": {
+      "north": null,
+      "east": null,
+      "west": null,
+      "south": null
+    }
+  },
+  "boundaries_matching": null,
+  "property_identified": null,
+  "approach_road_size": null,
+  "pictures_in_e_khata_matching": null,
+  "clarification_if_not_matching": null,
+  "ndma_parameters": null,
+  "approved_plan_details": {
+    "sanction_plan_provided": null,
+    "layout_plan_details": null,
+    "construction_plan_details": null,
+    "date_of_sanction": null,
+    "plan_validity": null,
+    "approving_authority": null,
+    "approved_usage": null,
+    "number_of_floors_in_building": null
+  },
+  "technical_details": {
+    "construction_quality": null,
+    "sanctioned_floors": null,
+    "actual_floors": null,
+    "construction_type": null,
+    "lift_available": null,
+    "no_of_lifts": null
+  },
+  "accommodation_details": null,
+  "completion_status": {
+    "percent_completed": null,
+    "percent_recommended": null
+  },
+  "property_age": {
+    "current_age": null,
+    "residual_age": null
+  },
+  "plot_area_details": {
+    "as_per_documents": {
+      "east_to_west": null,
+      "north_to_south": null,
+      "area": null
+    },
+    "as_per_plan": {
+      "east_to_west": null,
+      "north_to_south": null,
+      "area": null
+    },
+    "as_per_site_visit": {
+      "east_to_west": null,
+      "north_to_south": null,
+      "area": null
+    }
+  },
+  "area_details": null,
+  "valuation": {
+    "line_items": {
+      "land": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "bua": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "depreciation": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "car_parking": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "amenities_other_charges": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      }
+    },
+    "approved_cost_of_construction_as_per_norms": null,
+    "cost_of_construction": null,
+    "realizable_value": null,
+    "fair_market_value": null,
+    "distress_value": null,
+    "government_value": {
+      "rate_per_sqft": null,
+      "total_value": null
+    }
+  },
+  "estimation_and_material_at_site": {
+    "estimation_cost_provided_by_customer": null,
+    "extra_cost_for_internal_amenities": null,
+    "material_at_site": null,
+    "value_of_extra_amenities": null
+  },
+  "stage_of_construction": null,
+  "additional_checks": {
+    "approach_road_to_property": null,
+    "development_of_surrounding_areas": null,
+    "distance_from_branch": null,
+    "distance_from_city_center": null,
+    "distance_from_corporation_limits_or_bus_stop": null,
+    "electricity": null,
+    "electricity_distributor": null,
+    "electricity_meter_no_at_site": null,
+    "water_supply": null,
+    "water_distributor": null,
+    "sewer_provision": null,
+    "sewer_line_connected_to_main_sewer": null,
+    "any_demolition_threat": null
+  },
+  "remarks": null,
+  "notes": null,
+  "declaration": null,
+  "report_closing": {
+    "date": null,
+    "place": null,
+    "person_visited": null,
+    "signed_by": null,
+    "signature_date": null
+  }
+}
