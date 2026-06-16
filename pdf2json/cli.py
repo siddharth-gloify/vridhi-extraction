@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 
 from .convert import pdf_to_json
 from .extract import pdf_to_markdown
@@ -48,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    load_dotenv()
+    load_dotenv(find_dotenv(usecwd=True) or Path(__file__).parent.parent / ".env")
     args = build_parser().parse_args(argv)
 
     pdf_path = Path(args.pdf)

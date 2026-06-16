@@ -15,15 +15,15 @@ template does not contain them.
 
 from __future__ import annotations
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from pydantic import BaseModel, ConfigDict
 
 
 class _Model(BaseModel):
-    """Base: forbid unexpected keys so prompt drift is caught by validation."""
+    """Base: ignore unexpected keys so new-agency templates don't cause validation failures."""
 
-    model_config = ConfigDict(extra="forbid")
+    model_config = ConfigDict(extra="ignore")
 
 
 # ── Report metadata / valuer ─────────────────────────────────────────────────
@@ -37,12 +37,24 @@ class Valuer(_Model):
     mobile: Optional[str] = None
     head_office: Optional[str] = None
     branch_offices: Optional[str] = None
+    company_name: Optional[str] = None
+    company_type: Optional[str] = None
+    govt_registered_valuer_no: Optional[str] = None
+    chartered_engineer_no: Optional[str] = None
+    institution_of_valuers_no: Optional[str] = None
+    registered_valuer_income_tax_no: Optional[str] = None
+    municipal_licensed_engineer_no: Optional[str] = None
+    iov_membership_no: Optional[str] = None
+    ibbi_registration_no: Optional[str] = None
 
 
 class ReportMetadata(_Model):
     report_for: Optional[str] = None
     report_title: Optional[str] = None
+    report_type: Optional[str] = None
     reference_no: Optional[str] = None
+    bov_reference_no: Optional[str] = None
+    report_tracking_no: Optional[str] = None
     valuer: Valuer = Valuer()
 
 
@@ -56,7 +68,9 @@ class ApplicationDetails(_Model):
     contact_person_name_and_no: Optional[str] = None
     loan_type: Optional[str] = None
     person_met_at_site_and_relationship: Optional[str] = None
+    name_of_property_owner: Optional[str] = None
     name_of_property_owner_as_per_legal_document: Optional[str] = None
+    property_category: Optional[str] = None
     documents_provided: Optional[List[str]] = None
 
 
@@ -65,11 +79,16 @@ class LocationDetails(_Model):
     postal_address: Optional[str] = None
     locality_name: Optional[str] = None
     district: Optional[str] = None
+    taluk: Optional[str] = None
     landmark_nearby: Optional[str] = None
     distance_from_branch: Optional[str] = None
     lat_long: Optional[str] = None
+    latitude: Optional[str] = None
+    longitude: Optional[str] = None
     legal_address: Optional[str] = None
     address_of_property_as_per_doc: Optional[str] = None
+    pid_no: Optional[str] = None
+    local_municipal_body_type: Optional[str] = None
 
 
 # ── Property overview (select-by-bold fields) ─────────────────────────────────
@@ -93,10 +112,12 @@ class Directions(_Model):
 class ScheduleOfProperty(_Model):
     as_per_legal_documents: Directions = Directions()
     as_per_site_visit: Directions = Directions()
+    as_per_vao: Optional[Directions] = None
 
 
 # ── NDMA parameters (whole block null when template lacks it) ─────────────────
 class NdmaParameters(_Model):
+    # Structural-parameter format (older templates — sample2)
     nature_of_building_wing: Optional[str] = None
     plan_aspect_ratio: Optional[str] = None
     structure_type: Optional[str] = None
@@ -116,6 +137,14 @@ class NdmaParameters(_Model):
     flood_prone_area: Optional[str] = None
     ground_slope_more_than_20: Optional[str] = None
     fire_exit: Optional[str] = None
+    # Zone-checklist format (newer templates — VID271538122239, VID867800529522, etc.)
+    flood_zone: Optional[str] = None
+    cyclone_zone: Optional[str] = None
+    landslide_prone_zone: Optional[str] = None
+    cr_zone: Optional[str] = None
+    demolition_zone_risk: Optional[str] = None
+    demolition_risk_details: Optional[str] = None
+    property_follows_ndma_guidelines: Optional[str] = None
 
 
 # ── Approved plan / technical ─────────────────────────────────────────────────
@@ -146,6 +175,7 @@ class AccommodationRow(_Model):
     no_of_bathrooms: Optional[str] = None
     sanctioned_usage: Optional[str] = None
     actual_usage_and_remarks: Optional[str] = None
+    occupancy_details: Optional[str] = None
 
 
 class CompletionStatus(_Model):
@@ -161,8 +191,19 @@ class PropertyAge(_Model):
 # ── Plot area / area details ──────────────────────────────────────────────────
 class PlotAreaMeasure(_Model):
     east_to_west: Optional[str] = None
+    east_to_west_northern_side: Optional[str] = None
+    east_to_west_southern_side: Optional[str] = None
     north_to_south: Optional[str] = None
+    north_to_south_eastern_side: Optional[str] = None
+    north_to_south_western_side: Optional[str] = None
+    east: Optional[str] = None
+    west: Optional[str] = None
+    north: Optional[str] = None
+    south: Optional[str] = None
     area: Optional[str] = None
+    area_sqyds: Optional[str] = None
+    area_sqm: Optional[str] = None
+    area_cents: Optional[str] = None
 
 
 class PlotAreaDetails(_Model):
@@ -189,6 +230,10 @@ class ValuationLineItem(_Model):
 class ValuationLineItems(_Model):
     land: ValuationLineItem = ValuationLineItem()
     bua: ValuationLineItem = ValuationLineItem()
+    bua_existing: ValuationLineItem = ValuationLineItem()
+    bua_proposed: ValuationLineItem = ValuationLineItem()
+    bua_renovation: ValuationLineItem = ValuationLineItem()
+    finishing: ValuationLineItem = ValuationLineItem()
     depreciation: ValuationLineItem = ValuationLineItem()
     car_parking: ValuationLineItem = ValuationLineItem()
     amenities_other_charges: ValuationLineItem = ValuationLineItem()
@@ -196,6 +241,7 @@ class ValuationLineItems(_Model):
 
 class GovernmentValue(_Model):
     rate_per_sqft: Optional[str] = None
+    rate_per_sqm: Optional[str] = None
     total_value: Optional[str] = None
 
 
@@ -203,9 +249,15 @@ class Valuation(_Model):
     line_items: ValuationLineItems = ValuationLineItems()
     approved_cost_of_construction_as_per_norms: Optional[str] = None
     cost_of_construction: Optional[str] = None
+    proposed_cost_of_construction: Optional[str] = None
     realizable_value: Optional[str] = None
+    realizable_value_on_date: Optional[str] = None
+    property_value_as_on_date: Optional[str] = None
+    property_value_on_post_completion: Optional[str] = None
     fair_market_value: Optional[str] = None
     distress_value: Optional[str] = None
+    land_market_rate_range_min: Optional[str] = None
+    land_market_rate_range_max: Optional[str] = None
     government_value: GovernmentValue = GovernmentValue()
 
 
@@ -218,6 +270,7 @@ class MaterialAtSiteRow(_Model):
 
 class EstimationAndMaterialAtSite(_Model):
     estimation_cost_provided_by_customer: Optional[str] = None
+    estimation_cost_status: Optional[str] = None
     extra_cost_for_internal_amenities: Optional[str] = None
     material_at_site: Optional[List[MaterialAtSiteRow]] = None
     value_of_extra_amenities: Optional[str] = None
@@ -244,6 +297,7 @@ class AdditionalChecks(_Model):
     water_distributor: Optional[str] = None
     sewer_provision: Optional[str] = None
     sewer_line_connected_to_main_sewer: Optional[str] = None
+    electricity_meter_at_site: Optional[str] = None
     any_demolition_threat: Optional[str] = None
 
 
@@ -251,8 +305,17 @@ class ReportClosing(_Model):
     date: Optional[str] = None
     place: Optional[str] = None
     person_visited: Optional[str] = None
+    person_visited_and_designation: Optional[str] = None
+    person_visited_employee_code: Optional[str] = None
+    report_done_by: Optional[str] = None
     signed_by: Optional[str] = None
+    signing_authority_name: Optional[str] = None
+    signing_authority_designation: Optional[str] = None
+    signing_authority_employee_code: Optional[str] = None
     signature_date: Optional[str] = None
+    approved_by_name: Optional[str] = None
+    approved_by_designation: Optional[str] = None
+    approved_by_employee_code: Optional[str] = None
 
 
 # ── Root ──────────────────────────────────────────────────────────────────────
@@ -281,8 +344,10 @@ class ValuationReport(_Model):
     additional_checks: AdditionalChecks = AdditionalChecks()
     remarks: Optional[List[str]] = None
     notes: Optional[List[str]] = None
+    concerns: Optional[List[str]] = None
     declaration: Optional[List[str]] = None
     report_closing: ReportClosing = ReportClosing()
+    additional_data: Optional[Dict[str, Any]] = None
 
 
 def empty_template() -> dict:

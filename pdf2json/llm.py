@@ -60,7 +60,13 @@ otherwise set the entire ndma_parameters value to null.
 9. IGNORE photograph/map/CDP image labels and captions (e.g. "ELEVATION VIEW 1", \
 "ROAD VIEW 2", "INTERNAL PHOTO", "PROPERTY PHOTOGRAPHS", "MAP - SATELLITE VIEW"). Do not \
 invent fields for them. Only carry genuine textual report data into the schema.
-10. Do not hallucinate. If unsure, use null."""
+10. Do not hallucinate. If unsure, use null.
+11. EXTRA DATA: If you find a data point that clearly exists in the report but has no \
+matching schema key (e.g. a credential type or field label you have never seen), put it as \
+a key-value string pair inside `additional_data` (e.g. \
+{{"additional_data": {{"some_label": "value"}}}}). Do NOT place it at the root level.
+12. property_category belongs inside application_details (never at the top level or \
+elsewhere). Output its value exactly as written ("CAT B", "B", "Cat B", etc.)."""
 
 
 def _build_client(api_key: str) -> OpenAI:

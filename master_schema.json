@@ -2,7 +2,10 @@
   "report_metadata": {
     "report_for": null,
     "report_title": null,
+    "report_type": null,
     "reference_no": null,
+    "bov_reference_no": null,
+    "report_tracking_no": null,
     "valuer": {
       "name": null,
       "qualification": null,
@@ -12,7 +15,16 @@
       "phone": null,
       "mobile": null,
       "head_office": null,
-      "branch_offices": null
+      "branch_offices": null,
+      "company_name": null,
+      "company_type": null,
+      "govt_registered_valuer_no": null,
+      "chartered_engineer_no": null,
+      "institution_of_valuers_no": null,
+      "registered_valuer_income_tax_no": null,
+      "municipal_licensed_engineer_no": null,
+      "iov_membership_no": null,
+      "ibbi_registration_no": null
     }
   },
   "application_details": {
@@ -24,18 +36,25 @@
     "contact_person_name_and_no": null,
     "loan_type": null,
     "person_met_at_site_and_relationship": null,
+    "name_of_property_owner": null,
     "name_of_property_owner_as_per_legal_document": null,
+    "property_category": null,
     "documents_provided": null
   },
   "location_details": {
     "postal_address": null,
     "locality_name": null,
     "district": null,
+    "taluk": null,
     "landmark_nearby": null,
     "distance_from_branch": null,
     "lat_long": null,
+    "latitude": null,
+    "longitude": null,
     "legal_address": null,
-    "address_of_property_as_per_doc": null
+    "address_of_property_as_per_doc": null,
+    "pid_no": null,
+    "local_municipal_body_type": null
   },
   "property_overview": {
     "address_matching": null,
@@ -57,7 +76,8 @@
       "east": null,
       "west": null,
       "south": null
-    }
+    },
+    "as_per_vao": null
   },
   "boundaries_matching": null,
   "property_identified": null,
@@ -95,18 +115,51 @@
   "plot_area_details": {
     "as_per_documents": {
       "east_to_west": null,
+      "east_to_west_northern_side": null,
+      "east_to_west_southern_side": null,
       "north_to_south": null,
-      "area": null
+      "north_to_south_eastern_side": null,
+      "north_to_south_western_side": null,
+      "east": null,
+      "west": null,
+      "north": null,
+      "south": null,
+      "area": null,
+      "area_sqyds": null,
+      "area_sqm": null,
+      "area_cents": null
     },
     "as_per_plan": {
       "east_to_west": null,
+      "east_to_west_northern_side": null,
+      "east_to_west_southern_side": null,
       "north_to_south": null,
-      "area": null
+      "north_to_south_eastern_side": null,
+      "north_to_south_western_side": null,
+      "east": null,
+      "west": null,
+      "north": null,
+      "south": null,
+      "area": null,
+      "area_sqyds": null,
+      "area_sqm": null,
+      "area_cents": null
     },
     "as_per_site_visit": {
       "east_to_west": null,
+      "east_to_west_northern_side": null,
+      "east_to_west_southern_side": null,
       "north_to_south": null,
-      "area": null
+      "north_to_south_eastern_side": null,
+      "north_to_south_western_side": null,
+      "east": null,
+      "west": null,
+      "north": null,
+      "south": null,
+      "area": null,
+      "area_sqyds": null,
+      "area_sqm": null,
+      "area_cents": null
     }
   },
   "area_details": null,
@@ -118,6 +171,26 @@
         "total_value": null
       },
       "bua": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "bua_existing": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "bua_proposed": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "bua_renovation": {
+        "area": null,
+        "rate": null,
+        "total_value": null
+      },
+      "finishing": {
         "area": null,
         "rate": null,
         "total_value": null
@@ -140,16 +213,24 @@
     },
     "approved_cost_of_construction_as_per_norms": null,
     "cost_of_construction": null,
+    "proposed_cost_of_construction": null,
     "realizable_value": null,
+    "realizable_value_on_date": null,
+    "property_value_as_on_date": null,
+    "property_value_on_post_completion": null,
     "fair_market_value": null,
     "distress_value": null,
+    "land_market_rate_range_min": null,
+    "land_market_rate_range_max": null,
     "government_value": {
       "rate_per_sqft": null,
+      "rate_per_sqm": null,
       "total_value": null
     }
   },
   "estimation_and_material_at_site": {
     "estimation_cost_provided_by_customer": null,
+    "estimation_cost_status": null,
     "extra_cost_for_internal_amenities": null,
     "material_at_site": null,
     "value_of_extra_amenities": null
@@ -168,16 +249,28 @@
     "water_distributor": null,
     "sewer_provision": null,
     "sewer_line_connected_to_main_sewer": null,
+    "electricity_meter_at_site": null,
     "any_demolition_threat": null
   },
   "remarks": null,
   "notes": null,
+  "concerns": null,
   "declaration": null,
   "report_closing": {
     "date": null,
     "place": null,
     "person_visited": null,
+    "person_visited_and_designation": null,
+    "person_visited_employee_code": null,
+    "report_done_by": null,
     "signed_by": null,
-    "signature_date": null
-  }
+    "signing_authority_name": null,
+    "signing_authority_designation": null,
+    "signing_authority_employee_code": null,
+    "signature_date": null,
+    "approved_by_name": null,
+    "approved_by_designation": null,
+    "approved_by_employee_code": null
+  },
+  "additional_data": null
 }
